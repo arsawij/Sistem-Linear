@@ -1,18 +1,20 @@
 # Sistem-Linear
 
-Linear system analysis of the multilayer piezoelectric actuator from Indrawanto et al., Int. J. Technol. 15(4):1118-1132, 2024.
+Linear system analysis of the multilayer piezoelectric actuator from Indrawanto et al., Int. J. Technol. 15(4):1118-1132, 2024 (Group 10, RK-A1).
 
 Model: G(s) = 2.74e5 / (s^2 + 7.14s + 9.78e5)
 
 ## Files
 
-- `piezo_time_response.py`: impulse and step response, writes the SVG plots
-- `piezo_figures.py`: same responses as PDF figures for the report
+- `piezo_analysis.py`: final report, Problems 5-9 (rectangular pulse, Fourier series, transfer function, s-plane, impulse and step in t, s and jw). Prints the numbers used in the report and writes all figures to `figures/`
+- `fig_id.py`: same figures with Indonesian labels, written to `figures_id/`
+- `piezo_time_response.py`: progress report, impulse and step response as SVG plots
+- `piezo_figures.py`: progress report figures (PDF)
 
 ## Run
 
 ```
-pip install numpy matplotlib
-python piezo_time_response.py
-python piezo_figures.py
+pip install -r requirements.txt
+python piezo_analysis.py
+python fig_id.py
 ```
