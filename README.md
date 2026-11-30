@@ -10,6 +10,7 @@ Model: G(s) = 2.74e5 / (s^2 + 7.14s + 9.78e5)
 - `fig_id.py`: same figures with Indonesian labels, written to `figures_id/`
 - `piezo_time_response.py`: progress report, impulse and step response as SVG plots
 - `piezo_figures.py`: progress report figures (PDF)
+- `Group10_Piezoelectric_Actuator.ipynb`: notebook version of `piezo_analysis.py`, also on Google Colab: https://colab.research.google.com/drive/1yzW8UEfClGyNfasKJwWAdmZ9UixIs7O9
 
 ## Run
 
