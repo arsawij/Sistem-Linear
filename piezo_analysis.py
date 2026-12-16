@@ -235,6 +235,33 @@ ax[1].legend(loc="lower right", fontsize=6.5, ncol=3)
 f.tight_layout(h_pad=0.4)
 save(f, "p6_fs_partial.pdf")
 
+# periodic input and output in time from the Fourier series (Problem 6)
+tp = np.linspace(0, 2 * T0, 24_001)
+def partial_sum_chunked(c, N, t, chunk=3000):
+    return np.concatenate([partial_sum(c, N, t[k:k + chunk])
+                           for k in range(0, len(t), chunk)])
+x_real = pulse_in(np.mod(tp, T0))
+y_real = sum(pulse_out(tp - k * T0) for k in range(-6, 3))
+x400 = partial_sum_chunked(Xn, 400, tp)
+y1000 = partial_sum_chunked(Yn, 1000, tp)
+print("periodic: max |y1000 - y_real| =", np.max(np.abs(y1000 - y_real)),
+      " max y =", y_real.max(), " min y =", y_real.min())
+f, ax = fig(2, 3.0, sharex=True)
+ax[0].plot(tp, x_real, color="k", lw=1.2, label="Real $x(t)$")
+ax[0].plot(tp, x400, color=C2, lw=0.5, label=r"$\tilde{x}_N(t)$, $N=400$")
+ax[0].set(ylabel="Voltage (V)", ylim=(-0.2, 1.25))
+ax[0].legend(loc="upper right", fontsize=6.5)
+ax[1].plot(tp, y_real, color="k", lw=1.2, label="Real $y(t)$")
+ax[1].plot(tp, y1000, color=C1, lw=0.35, label=r"$\tilde{y}_N(t)$, $N=1000$")
+ax[1].set(xlim=(0, 2 * T0), xlabel="Time (s)",
+          ylabel=f"Displacement ({um})")
+ax[1].legend(loc="upper right", fontsize=6.5)
+for a in ax:
+    for k in range(3):
+        a.axvline(k * T0, ls=":", lw=0.6, color="0.4")
+f.tight_layout(h_pad=0.3)
+save(f, "p6_fs_periodic.pdf")
+
 # truncation error vs number of harmonics (Problem 6)
 NN = np.arange(1, 5001)
 f, a = fig(h=1.9)
@@ -263,38 +290,17 @@ for a in ax:
 f.tight_layout(h_pad=0.3)
 save(f, "p7_bode.pdf")
 
-# s-plane analysis and pole locus vs damping (Problem 8)
-m_eq, k_eq = 1.032e-2 + 3.65e-3, 4.8e6 * 1.37e4 / (4.8e6 + 1.37e4)
-b_c = 2 * np.sqrt(k_eq * m_eq)
-f, ax = plt.subplots(1, 2, figsize=(3.45, 2.0))
-a = ax[0]
+# s-plane: poles of G(s) (Problem 8)
+f, a = plt.subplots(figsize=(3.45, 2.4))
 a.axvline(0, color="k", lw=0.5)
 a.axhline(0, color="k", lw=0.5)
-a.plot([-sig, -sig], [wd, -wd], "x", ms=5, mew=1.1, color=C2)
+a.plot([-sig, -sig], [wd, -wd], "x", ms=6, mew=1.2, color=C2)
 th = np.linspace(np.pi / 2, 3 * np.pi / 2, 200)
 a.plot(wn * np.cos(th), wn * np.sin(th), ":", lw=0.6, color="0.4")
 a.plot([0, -sig], [0, wd], color=C1, lw=0.6)
 a.set(xlim=(-1100, 200), ylim=(-1150, 1150),
-      title="(a) poles of $G(s)$",
-      xlabel=r"Re$\{s\}$ (s$^{-1}$)", ylabel=r"Im$\{s\}$ (rad/s)")
-a = ax[1]
-bb = np.linspace(0, 2 * b_c, 2001)
-disc = np.sqrt((bb**2 - 4 * m_eq * k_eq).astype(complex))
-for sgn in (1, -1):
-    p = (-bb + sgn * disc) / (2 * m_eq)
-    a.plot(p.real, p.imag, color=C1, lw=0.8)
-p0 = (-0.1 + np.sqrt(complex(0.01 - 4 * m_eq * k_eq))) / (2 * m_eq)
-a.plot([p0.real] * 2, [p0.imag, -p0.imag], "x", ms=5, mew=1.1,
-       color=C2, label="$b=0.1$")
-a.plot(-np.sqrt(k_eq / m_eq), 0, "s", ms=3, color=C3,
-       label="$b=b_c$")
-a.axvline(0, color="k", lw=0.5)
-a.set(xlim=(-3000, 200), ylim=(-1150, 1150), yticklabels=[],
-      title="(b) poles as $b$ varies", xlabel=RELAB)
-a.legend(loc="lower left", fontsize=6)
-for a in ax:
-    a.grid(True, lw=0.3, alpha=0.5)
-f.tight_layout(w_pad=0.5)
+      xlabel=RELAB, ylabel=r"Im$\{s\}$ (rad/s)")
+a.grid(True, lw=0.3, alpha=0.5)
 save(f, "p8_splane.pdf")
 
 # impulse and step responses in frequency (Problem 9(c))
