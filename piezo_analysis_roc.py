@@ -127,7 +127,7 @@ save(f, "p9a_impulse.pdf")
 f, a = fig()
 a.plot(ts * 1e3, step(ts), color=C1, label="Step response")
 a.axhline(K0, ls="--", lw=0.7, color="0.4",
-          label=f"Steady state (0.28 {um})")
+          label=f"Final value (0.28 {um})")
 a.set(xlim=(0, 50), ylim=(0, 0.6), xlabel="Time (ms)",
       ylabel=f"Displacement ({um})")
 a.legend(loc="lower right", fontsize=6.5)
